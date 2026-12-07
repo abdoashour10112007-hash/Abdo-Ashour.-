@@ -1,0 +1,6 @@
+{
+  "name": "Abdelrahman Ashour Portfolio",
+  "description": "Bilingual (Arabic/English) personal portfolio and Firebase-backed CMS for Abdelrahman Ashour — Software Developer, AI Student, and Creative Builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

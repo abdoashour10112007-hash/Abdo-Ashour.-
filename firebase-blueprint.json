@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile and access role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["admin", "viewer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Portfolio owner bilingual hero and biography content.",
+      "type": "object",
+      "properties": {
+        "fullNameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "fullNameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "introEn": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "introAr": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "bioEn": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "bioAr": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "locationEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "locationAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "avatarPublicId": { "type": "string", "maxLength": 300 },
+        "cvUrl": { "type": "string", "maxLength": 1000 },
+        "publicEmail": { "type": "string", "maxLength": 200 },
+        "whatsappLink": { "type": "string", "maxLength": 300 },
+        "availabilityEn": { "type": "string", "maxLength": 160 },
+        "availabilityAr": { "type": "string", "maxLength": 160 },
+        "needsReview": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullNameEn", "fullNameAr", "titleEn", "titleAr", "introEn", "introAr", "bioEn", "bioAr", "locationEn", "locationAr", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project with bilingual metadata, cover, gallery, and links.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "summaryEn": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "summaryAr": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "descriptionEn": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "descriptionAr": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["web_platform", "ai_solution", "creative_media", "community_initiative", "other"] },
+        "status": { "type": "string", "enum": ["completed", "in_progress", "concept"] },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "coverPublicId": { "type": "string", "maxLength": 300 },
+        "galleryImages": { "type": "array" },
+        "technologies": { "type": "array" },
+        "liveUrl": { "type": "string", "maxLength": 1000 },
+        "githubUrl": { "type": "string", "maxLength": 1000 },
+        "featured": { "type": "boolean" },
+        "needsReview": { "type": "boolean" },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "summaryEn", "summaryAr", "descriptionEn", "descriptionAr", "category", "status", "technologies", "galleryImages", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Categorized technical or soft skill without fabricated percentages.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["programming_languages", "web_development", "artificial_intelligence", "database_technologies", "problem_solving", "soft_skills"] },
+        "noteEn": { "type": "string", "maxLength": 300 },
+        "noteAr": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameAr", "category", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Experience, volunteering, teaching, and technical activities timeline entry.",
+      "type": "object",
+      "properties": {
+        "roleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "roleAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "organizationEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "organizationAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "periodEn": { "type": "string", "maxLength": 100 },
+        "periodAr": { "type": "string", "maxLength": 100 },
+        "descriptionEn": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "descriptionAr": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "entryType": { "type": "string", "enum": ["teaching", "training", "volunteering", "competition", "collaboration"] },
+        "needsReview": { "type": "boolean" },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roleEn", "roleAr", "organizationEn", "organizationAr", "descriptionEn", "descriptionAr", "entryType", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Education": {
+      "title": "Education",
+      "description": "Academic education and relevant training program.",
+      "type": "object",
+      "properties": {
+        "institutionEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "institutionAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "degreeEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "degreeAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "periodEn": { "type": "string", "maxLength": 100 },
+        "periodAr": { "type": "string", "maxLength": 100 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "descriptionAr": { "type": "string", "maxLength": 2000 },
+        "needsReview": { "type": "boolean" },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["institutionEn", "institutionAr", "degreeEn", "degreeAr", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Verified course or training certificate with preview image and optional PDF link.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "issuerEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "issuerAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "issueDateLabel": { "type": "string", "maxLength": 80 },
+        "descriptionEn": { "type": "string", "maxLength": 1500 },
+        "descriptionAr": { "type": "string", "maxLength": 1500 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "imagePublicId": { "type": "string", "maxLength": 300 },
+        "pdfUrl": { "type": "string", "maxLength": 1000 },
+        "needsReview": { "type": "boolean" },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "issuerEn", "issuerAr", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Competitions, awards, and notable technical milestones.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "organizerEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "organizerAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "descriptionAr": { "type": "string", "maxLength": 2000 },
+        "needsReview": { "type": "boolean" },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "organizerEn", "organizerAr", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Freelance and collaboration service offering.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "descriptionEn": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "descriptionAr": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "deliverablesEn": { "type": "array" },
+        "deliverablesAr": { "type": "array" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "descriptionEn", "descriptionAr", "slug", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Insight": {
+      "title": "Insight",
+      "description": "Learning notes and technical insights authored by the portfolio owner.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "categoryEn": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "categoryAr": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "summaryEn": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "summaryAr": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "contentEn": { "type": "string", "minLength": 10, "maxLength": 6000 },
+        "contentAr": { "type": "string", "minLength": 10, "maxLength": 6000 },
+        "readTimeEn": { "type": "string", "maxLength": 40 },
+        "readTimeAr": { "type": "string", "maxLength": 40 },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "categoryEn", "categoryAr", "summaryEn", "summaryAr", "contentEn", "contentAr", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "GalleryMedia": {
+      "title": "GalleryMedia",
+      "description": "Cloudinary image metadata reference stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "titleAr": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["profile", "projects", "certificates", "events", "general"] },
+        "imageUrl": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "publicId": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "format": { "type": "string", "maxLength": 20 },
+        "bytes": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "order": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleAr", "category", "imageUrl", "publicId", "order", "isPublished", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact form submission readable only by the admin.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["new", "read", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "subject", "message", "status", "createdAt"]
+    },
+    "FreelanceRequest": {
+      "title": "FreelanceRequest",
+      "description": "Visitor freelance or collaboration request readable only by the admin.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "requestType": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "projectDescription": { "type": "string", "minLength": 15, "maxLength": 5000 },
+        "budget": { "type": "string", "maxLength": 120 },
+        "referenceUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "reviewing", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "requestType", "projectDescription", "status", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global SEO settings, social links, and public website display configuration.",
+      "type": "object",
+      "properties": {
+        "siteNameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "siteNameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "seoTitleEn": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "seoTitleAr": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "seoDescriptionEn": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "seoDescriptionAr": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "ogImageUrl": { "type": "string", "maxLength": 1000 },
+        "socialGithub": { "type": "string", "maxLength": 500 },
+        "socialLinkedin": { "type": "string", "maxLength": 500 },
+        "socialX": { "type": "string", "maxLength": 500 },
+        "socialYoutube": { "type": "string", "maxLength": 500 },
+        "socialFacebook": { "type": "string", "maxLength": 500 },
+        "socialInstagram": { "type": "string", "maxLength": 500 },
+        "footerNoteEn": { "type": "string", "maxLength": 300 },
+        "footerNoteAr": { "type": "string", "maxLength": 300 },
+        "showInsightsSection": { "type": "boolean" },
+        "showCertificatesSection": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteNameEn", "siteNameAr", "seoTitleEn", "seoTitleAr", "seoDescriptionEn", "seoDescriptionAr", "isPublished", "createdAt", "updatedAt"]
+    },
+    "AdminConfig": {
+      "title": "AdminConfig",
+      "description": "Private admin-only configuration including optional Cloudinary override settings.",
+      "type": "object",
+      "properties": {
+        "cloudinaryCloudName": { "type": "string", "maxLength": 120 },
+        "cloudinaryUploadPreset": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cloudinaryCloudName", "cloudinaryUploadPreset", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User accounts and admin role records."
+    },
+    "/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Portfolio owner biography and hero details."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio projects."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Categorized technical and soft skills."
+    },
+    "/experience/{expId}": {
+      "schema": { "$ref": "#/entities/Experience" },
+      "description": "Activities, teaching, volunteering, and training timeline."
+    },
+    "/education/{eduId}": {
+      "schema": { "$ref": "#/entities/Education" },
+      "description": "Academic education and training programs."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Certificates gallery items."
+    },
+    "/achievements/{achId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Competitions, awards, and achievements."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Freelance and technical collaboration services."
+    },
+    "/insights/{insightId}": {
+      "schema": { "$ref": "#/entities/Insight" },
+      "description": "Learning and technical insights articles."
+    },
+    "/gallery/{mediaId}": {
+      "schema": { "$ref": "#/entities/GalleryMedia" },
+      "description": "Cloudinary media references organized by category."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact messages (write-only for public, read/manage for admin)."
+    },
+    "/freelanceRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FreelanceRequest" },
+      "description": "Visitor freelance requests (write-only for public, read/manage for admin)."
+    },
+    "/siteSettings/{settingsId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global SEO, social links, and display toggles."
+    },
+    "/adminConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminConfig" },
+      "description": "Admin-only Cloudinary and private dashboard settings."
+    }
+  }
+}
